@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Видео в 4K · CHR</title><link rel="stylesheet" href="style.css"></head><body><main>
+<a class="back" href="./">← Все проверки</a><header><small>04 / WEBM</small><h1>Видео в 4K</h1><p>Big Buck Bunny · Blender Foundation</p></header>
+<video id="player" controls autoplay muted playsinline src="https://upload.wikimedia.org/wikipedia/commons/c/c0/Big_Buck_Bunny_4K.webm"></video><output id="info" aria-live="polite">Если ролик не запустился автоматически, нажмите ▶.</output>
+<a href="https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm" target="_blank" rel="noopener">Файл на Wikimedia Commons ↗</a>
+<section><h2>Диагностика Chrome</h2><p>Оставьте ролик запущенным. Если Chrome блокирует прямой переход, скопируйте адрес и вставьте его в адресную строку новой вкладки.</p>
+<div class="controls"><input id="address" readonly aria-label="Адрес диагностики Chrome" value="chrome://media-internals/"><button id="copy" type="button">Скопировать адрес</button></div><a href="chrome://media-internals/" target="_blank" rel="noopener">Открыть media-internals ↗</a><output id="status" aria-live="polite"></output></section></main>
+<script>
+const player=document.querySelector('#player'), info=document.querySelector('#info');
+function report(){if(player.error) info.textContent='Не удалось воспроизвести WebM. Проверьте доступность файла по ссылке ниже.'; else if(player.videoWidth) info.textContent=`Разрешение потока: ${player.videoWidth} × ${player.videoHeight}`;}
+player.addEventListener('loadedmetadata',report); player.addEventListener('error',report); report();
+document.querySelector('#copy').onclick=async()=>{const address=document.querySelector('#address'),status=document.querySelector('#status');try{await navigator.clipboard.writeText(address.value);status.textContent='Адрес скопирован.';}catch{address.focus();address.select();status.textContent='Адрес выделен. Выберите «Копировать».';}};
+</script></body></html>
